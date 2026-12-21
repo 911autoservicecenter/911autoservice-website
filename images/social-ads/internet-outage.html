@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Internet update — 911 Towing &amp; Repair</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .card {
+      width: 1080px;
+      height: 1080px;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(208, 49, 45, 0.28), transparent 55%),
+        #0a0a0a;
+      color: #f7f7f7;
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 52px 72px 48px;
+      position: relative;
+    }
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #6b1210, #d0312d 40%, #ff6b66 50%, #d0312d 60%, #6b1210);
+    }
+    .card::before { top: 0; }
+    .card::after { bottom: 0; }
+    .logo {
+      width: 250px;
+      height: 250px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+    }
+    .kicker {
+      margin-top: 18px;
+      letter-spacing: 0.28em;
+      font-size: 22px;
+      font-weight: 700;
+      color: #d0312d;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin-top: 8px;
+      font-size: 78px;
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .lead {
+      margin-top: 22px;
+      font-size: 30px;
+      line-height: 1.35;
+      text-align: center;
+      max-width: 860px;
+      color: #e8e8e8;
+    }
+    .facts {
+      margin-top: 36px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+    .fact {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(208, 49, 45, 0.55);
+      border-radius: 16px;
+      padding: 22px 16px 20px;
+      text-align: center;
+      min-height: 168px;
+    }
+    .fact strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .fact span {
+      display: block;
+      font-size: 20px;
+      line-height: 1.3;
+      color: #d0d0d0;
+    }
+    .cta {
+      margin-top: 34px;
+      background: #d0312d;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 18px 36px;
+      border-radius: 999px;
+    }
+    .phone {
+      margin-top: 28px;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .place {
+      margin-top: 4px;
+      font-size: 22px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #bdbdbd;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="../logo.png" alt="" />
+    <p class="kicker">911 Towing &amp; Repair</p>
+    <h1>Internet<br />update</h1>
+    <p class="lead">Our provider is down this morning. The shop is still open.</p>
+    <div class="facts">
+      <div class="fact">
+        <strong>We're here</strong>
+        <span>Come in if you need us</span>
+      </div>
+      <div class="fact">
+        <strong>Phones limited</strong>
+        <span>Calls may take extra tries</span>
+      </div>
+      <div class="fact">
+        <strong>No ETA yet</strong>
+        <span>Provider is working on it</span>
+      </div>
+    </div>
+    <p class="cta">Message us on Facebook if you can’t get through</p>
+    <p class="phone">(517) 279-2010</p>
+    <p class="place">Coldwater, MI</p>
+  </div>
+</body>
+</html>
