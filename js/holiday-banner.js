@@ -28,6 +28,7 @@
     '<p class="holiday-banner__title">🎄 Merry Christmas &amp; Happy New Year from all of us at 911 Towing &amp; Repair! 🎄</p>' +
     '<p class="holiday-banner__text">So our team can spend the holidays with their families, our <strong>Auto Repair shop and administrative offices will be closed</strong> on:</p>' +
     '<p class="holiday-banner__dates">Thursday &amp; Friday, December 24 &amp; 25 &nbsp;•&nbsp; Thursday &amp; Friday, December 31 &amp; January 1</p>' +
+    '<p class="holiday-banner__text" style="margin:.35rem 0 0"><strong>Emergency-only roadside assistance will still be available.</strong></p>' +
     '<p class="holiday-banner__text" style="margin:.35rem 0 0">Thank you for your business and understanding. We wish you and your family a safe and happy holiday season!</p>' +
     "</div>" +
     '<button type="button" class="holiday-banner__close" aria-label="Dismiss holiday notice">&times;</button>';
