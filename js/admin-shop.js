@@ -74,6 +74,12 @@
     if (productForm) productForm.reset();
     var listed = document.getElementById("fld-listed");
     if (listed) listed.checked = true;
+    var install = document.getElementById("fld-install");
+    if (install) install.checked = true;
+    var pickup = document.getElementById("fld-pickup");
+    if (pickup) pickup.checked = true;
+    var ship = document.getElementById("fld-ship");
+    if (ship) ship.checked = false;
     currentPhotos = [];
     renderPhotos();
     if (productStatus) productStatus.textContent = "";
@@ -95,6 +101,8 @@
     document.getElementById("fld-image-alt").value = item.imageAlt || "";
     document.getElementById("fld-listed").checked = item.listed !== false;
     document.getElementById("fld-install").checked = item.canInstall !== false;
+    document.getElementById("fld-pickup").checked =
+      item.canPickup === true || (item.canPickup !== false && item.canInstall !== false);
     document.getElementById("fld-ship").checked = item.canShip === true;
     currentPhotos = Array.isArray(item.photos) ? item.photos.map(function (p) { return { url: p.url, alt: p.alt || "" }; }) : [];
     renderPhotos();
@@ -183,7 +191,7 @@
           "</td><td>" +
           money(order.totalCents) +
           "</td><td>" +
-          esc(order.fulfillment === "ship" ? "Ship" : "Install") +
+          esc(order.fulfillment === "ship" ? "Ship" : "Shop") +
           "</td><td>" +
           esc(order.status || "") +
           "</td>";
@@ -233,6 +241,7 @@
         imageAlt: document.getElementById("fld-image-alt").value,
         listed: document.getElementById("fld-listed").checked,
         canInstall: document.getElementById("fld-install").checked,
+        canPickup: document.getElementById("fld-pickup").checked,
         canShip: document.getElementById("fld-ship").checked,
         photos: currentPhotos,
       };

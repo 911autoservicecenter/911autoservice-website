@@ -14,6 +14,7 @@
 const http = require("../../lib/for-sale-http");
 const store = require("../../lib/shop-store");
 const catalog = require("../../lib/shop-categories");
+const stoneRiver = require("../../lib/stone-river-seed");
 const money = require("../../lib/shop-money");
 const mail = require("../../lib/shop-mail");
 const apiPath = require("../../lib/api-path");
@@ -71,6 +72,7 @@ function absoluteImage(origin, url) {
   if (!value) return "";
   if (/^https:\/\//i.test(value)) return value;
   if (value.indexOf("/") === 0) return origin + value;
+  if (/^images\//i.test(value)) return origin + "/" + value;
   return "";
 }
 
@@ -161,7 +163,12 @@ function purchaseLine(product, want) {
 }
 
 async function handleCatalog(res) {
-  var products = await store.getProducts();
+  try {
+    await stoneRiver.ensureStoneRiverProducts();
+  } catch (seedErr) {
+    console.error("[shop] Stone River seed failed", seedErr);
+  }
+  var products = stoneRiver.withPreviewSeed(await store.getProducts());
   var settings = await store.getSettings();
   var listed = products.filter(function (item) {
     return item && item.listed !== false && item.id && item.title;
@@ -204,22 +211,27 @@ async function handleCheckout(req, res) {
   }
   var fulfillment = body && body.fulfillment === "ship" ? "ship" : body && body.fulfillment === "pickup" ? "pickup" : "";
   if (!fulfillment) {
-    res.status(400).json({ ok: false, message: "Choose shipping or installation." });
+    res.status(400).json({ ok: false, message: "Choose shipping or pickup at the shop." });
     return;
   }
   var settings = await store.getSettings();
   if (fulfillment === "pickup" && !settings.pickupEnabled) {
-    res.status(400).json({ ok: false, message: "Installation is not available right now. Call the shop at 517-279-2010." });
+    res.status(400).json({ ok: false, message: "Pickup at the shop is not available right now. Call the shop at 517-279-2010." });
     return;
   }
   if (fulfillment === "ship" && !settings.shippingEnabled) {
     res.status(400).json({
       ok: false,
-      message: "Shipping is not available for this order. Choose installation at the shop, or call 517-279-2010.",
+      message: "Shipping is not available for this order. Choose pickup at the shop, or call 517-279-2010.",
     });
     return;
   }
 
+  try {
+    await stoneRiver.ensureStoneRiverProducts();
+  } catch (seedErr) {
+    console.error("[shop] Stone River seed failed", seedErr);
+  }
   var products = await store.getProducts();
   var byId = {};
   products.forEach(function (item) {
@@ -249,14 +261,14 @@ async function handleCheckout(req, res) {
     if (fulfillment === "ship" && product.canShip !== true) {
       res.status(400).json({
         ok: false,
-        message: product.title + " is installed at the shop. Remove it to ship the rest, or choose installation.",
+        message: product.title + " stays at the shop. Remove it to ship the rest, or choose pickup at the shop.",
       });
       return;
     }
-    if (fulfillment === "pickup" && product.canInstall === false) {
+    if (fulfillment === "pickup" && !catalog.offersPickup(product)) {
       res.status(400).json({
         ok: false,
-        message: product.title + " is shipped to you and is not installed at the shop.",
+        message: product.title + " is shipped to you and is not held for pickup at the shop.",
       });
       return;
     }
@@ -300,6 +312,10 @@ async function handleCheckout(req, res) {
 
   var origin = siteOrigin(req);
   var stripe = stripeClient();
+  var installPickup = parsed.items.every(function (want) {
+    var product = byId[want.id];
+    return product && product.canInstall !== false;
+  });
   var sessionParams = {
     mode: "payment",
     client_reference_id: order.id,
@@ -328,7 +344,9 @@ async function handleCheckout(req, res) {
         message:
           fulfillment === "ship"
             ? "We ship this order to the address you enter."
-            : "We’ll install this at 22 S Clay St, Coldwater, MI. Shop hours are Monday–Thursday, 8am–5pm.",
+            : installPickup
+              ? "We’ll install this at 22 S Clay St, Coldwater, MI. Shop hours are Monday–Thursday, 8am–5pm."
+              : "We’ll have this ready at 22 S Clay St, Coldwater, MI. Shop hours are Monday–Thursday, 8am–5pm.",
       },
     },
   };
@@ -571,6 +589,11 @@ async function handleOrderStatus(req, res) {
 }
 
 async function handleSaveProduct(req, res, creating) {
+  try {
+    await stoneRiver.ensureStoneRiverProducts();
+  } catch (seedErr) {
+    console.error("[shop] Stone River seed failed", seedErr);
+  }
   var body = await http.readJsonBody(req);
   var validated = store.validateProduct(body || {});
   if (validated.error) {
@@ -664,6 +687,11 @@ module.exports = async function handler(req, res) {
     }
     if ((head === "products" || (head === "admin" && sub === "products")) && req.method === "GET") {
       if (!http.requireAuth(req, res)) return;
+      try {
+        await stoneRiver.ensureStoneRiverProducts();
+      } catch (seedErr) {
+        console.error("[shop] Stone River seed failed", seedErr);
+      }
       var products = await store.getProducts();
       products.sort(function (a, b) {
         return new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime();
@@ -684,6 +712,11 @@ module.exports = async function handler(req, res) {
     if ((head === "products" || (head === "admin" && sub === "products")) && req.method === "DELETE") {
       if (!http.requireAuth(req, res)) return;
       var id = req.query && req.query.id ? String(req.query.id) : "";
+      try {
+        await stoneRiver.ensureStoneRiverProducts();
+      } catch (seedErr) {
+        console.error("[shop] Stone River seed failed", seedErr);
+      }
       var list = await store.getProducts();
       var next = list.filter(function (item) {
         return item && item.id !== id;

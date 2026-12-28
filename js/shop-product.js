@@ -24,9 +24,12 @@
 
   function offerLabel(item) {
     var install = item.canInstall !== false;
+    var pickup = item.canPickup === true || (item.canPickup !== false && install);
     var ship = item.canShip === true;
     if (install && ship) return "Ships to you, or installed at the shop.";
+    if (pickup && ship) return "Ships to you, or pick up at the shop.";
     if (ship) return "Ships to you.";
+    if (pickup && !install) return "Pick up at the shop.";
     return "Installed at the shop.";
   }
 
@@ -43,6 +46,7 @@
   }
 
   function fitsLabel(item) {
+    if (item && String(item.category || "").indexOf("sr-") === 0) return "";
     if (!window.ShopVehicles) return item.fitment || "";
     var parsed = window.ShopVehicles.parseProduct(item);
     if (parsed.universal) return "Fits any vehicle.";

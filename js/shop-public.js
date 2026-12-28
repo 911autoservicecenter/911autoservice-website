@@ -152,10 +152,15 @@
     return parts.filter(Boolean).join(" ").toLowerCase();
   }
 
+  function isStoneRiver(item) {
+    return !!(item && String(item.category || "").indexOf("sr-") === 0);
+  }
+
   function visibleProducts() {
     var brands = selectedBrands();
     var min = dollar(priceMin);
     var max = dollar(priceMax);
+    var vehicle = selectedVehicle();
     return products.filter(function (item) {
       if (activeCategory !== "all" && item.category !== activeCategory) return false;
       if (brands.length && brands.indexOf(item.brand) === -1) return false;
@@ -163,7 +168,9 @@
       if (min != null && price < min) return false;
       if (max != null && price > max) return false;
       if (inStock && inStock.checked && !item.qtyOnHand) return false;
-      if (window.ShopVehicles && !window.ShopVehicles.matches(item, selectedVehicle())) return false;
+      if (isStoneRiver(item)) {
+        if (vehicle.make && activeCategory === "all") return false;
+      } else if (window.ShopVehicles && !window.ShopVehicles.matches(item, vehicle)) return false;
       var words = searchWords();
       if (words.length) {
         var hay = searchable(item);

@@ -56,7 +56,7 @@
         <form id="settings-form" class="admin-listing-form">
           <div class="scheduler-form__grid">
             <div class="scheduler-field scheduler-field--wide">
-              <label class="admin-checkbox"><input type="checkbox" id="set-pickup" checked /> Install at the shop</label>
+              <label class="admin-checkbox"><input type="checkbox" id="set-pickup" checked /> Install or pick up at the shop</label>
             </div>
             <div class="scheduler-field scheduler-field--wide">
               <label class="admin-checkbox"><input type="checkbox" id="set-shipping" /> Offer shipping</label>
@@ -121,6 +121,8 @@
                 <option value="racks-steps">Racks and steps</option>
                 <option value="recovery">Recovery</option>
                 <option value="accessories">Accessories</option>
+                <option value="sr-jars">Stone River jars</option>
+                <option value="sr-melts">Stone River melts</option>
               </select>
             </div>
             <div class="scheduler-field">
@@ -130,6 +132,7 @@
                 <option value="auxbeam">Auxbeam</option>
                 <option value="dv8">DV8 Offroad</option>
                 <option value="add">Addictive Desert Designs</option>
+                <option value="stone-river">Stone River</option>
                 <option value="other">Other</option>
               </select>
             </div>
@@ -164,6 +167,9 @@
             </div>
             <div class="scheduler-field scheduler-field--wide">
               <label class="admin-checkbox"><input type="checkbox" id="fld-install" checked /> Install at the shop</label>
+            </div>
+            <div class="scheduler-field scheduler-field--wide">
+              <label class="admin-checkbox"><input type="checkbox" id="fld-pickup" checked /> Pick up at the shop</label>
             </div>
             <div class="scheduler-field scheduler-field--wide">
               <label class="admin-checkbox"><input type="checkbox" id="fld-ship" /> Ship to the customer</label>
@@ -202,6 +208,6 @@
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
-    <script src="js/admin-shop.js?v=2"></script>
+    <script src="js/admin-shop.js?v=3"></script>
   </body>
 </html>

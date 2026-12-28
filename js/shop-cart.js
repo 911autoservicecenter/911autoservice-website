@@ -202,7 +202,16 @@
     });
     html += "</div>";
 
-    var installOk = settings.pickupEnabled !== false && items.every(function (row) {
+    function offersPickup(product) {
+      if (!product) return false;
+      if (product.canPickup === true) return true;
+      if (product.canPickup === false) return product.canInstall !== false;
+      return product.canInstall !== false;
+    }
+    var pickupOk = settings.pickupEnabled !== false && items.every(function (row) {
+      return offersPickup(byId[row.id]);
+    });
+    var installPickup = pickupOk && items.every(function (row) {
       var product = byId[row.id];
       return product && product.canInstall !== false;
     });
@@ -211,16 +220,20 @@
       return product && product.canShip === true;
     });
     var shipCents = parseInt(settings.flatShippingCents, 10) || 0;
-    if (installOk || shipOk) {
+    if (pickupOk || shipOk) {
       html += '<fieldset class="shop-fulfillment"><legend>How do you want it?</legend>';
-      if (installOk) {
+      if (pickupOk) {
         html +=
-          '<label><input type="radio" name="fulfillment" value="pickup" checked /> Install at the shop, 22 S Clay St, Coldwater</label>';
+          '<label><input type="radio" name="fulfillment" value="pickup" checked /> ' +
+          (installPickup
+            ? "Install at the shop, 22 S Clay St, Coldwater"
+            : "Pick up at the shop, 22 S Clay St, Coldwater") +
+          "</label>";
       }
       if (shipOk) {
         html +=
           '<label><input type="radio" name="fulfillment" value="ship"' +
-          (installOk ? "" : " checked") +
+          (pickupOk ? "" : " checked") +
           " /> Ship it to me — " +
           (shipCents > 0 ? money(shipCents) + " flat rate" : "free shipping") +
           "</label>";
@@ -228,7 +241,7 @@
       html += "</fieldset>";
     } else {
       html +=
-        '<p class="sale-empty">Call the shop at <a href="tel:+15172792010">517-279-2010</a> and press 2 so we can set up shipping or installation for this order.</p>';
+        '<p class="sale-empty">Call the shop at <a href="tel:+15172792010">517-279-2010</a> and press 2 so we can set up shipping or pickup for this order.</p>';
     }
     html +=
       '<div class="shop-totals"><div><span>Subtotal</span><span id="cart-subtotal">' +
@@ -243,7 +256,7 @@
     html += '<p id="cart-error" class="booking-cal-error" hidden role="alert"></p>';
     html +=
       '<p class="shop-card__meta">Refunds and exchanges require an RMA from the shop. No refund is issued without one. <a href="returns.html">Returns and exchanges</a>.</p>';
-    if (installOk || shipOk) {
+    if (pickupOk || shipOk) {
       html += '<button type="button" class="btn btn-primary" id="cart-checkout">Checkout</button>';
     }
     root.innerHTML = html;
@@ -314,7 +327,7 @@
         if (!fulfillment) {
           if (err) {
             err.hidden = false;
-            err.textContent = "Choose shipping or installation.";
+            err.textContent = "Choose shipping or pickup at the shop.";
           }
           return;
         }
