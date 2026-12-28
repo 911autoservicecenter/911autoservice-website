@@ -47,6 +47,11 @@
       '<div class="sale-card__body"><h3 class="sale-card__title">' +
       esc(item.title) +
       "</h3>" +
+      (item.category === "sr-jars" || item.category === "sr-melts"
+        ? '<p class="shop-card__meta">' +
+          esc(item.category === "sr-jars" ? "Swan Creek candle" : "Swan Creek melt") +
+          " · Stone River Retail Company</p>"
+        : "") +
       '<p class="sale-card__price">' +
       priceLabel(item) +
       "</p>" +
@@ -144,7 +149,15 @@
   }
 
   function searchable(item) {
-    var parts = [item.title, item.sku, item.brandLabel, item.categoryLabel, item.fitment, item.lede];
+    var parts = [
+      item.title,
+      item.sku,
+      item.brandLabel,
+      item.categoryLabel,
+      item.fitment,
+      item.lede,
+      isStoneRiver(item) ? "Swan Creek Stone River Retail Company candle melt" : "",
+    ];
     (item.variants || []).forEach(function (variant) {
       parts.push(variant.sku);
       (variant.choices || []).forEach(function (choice) { parts.push(choice); });
@@ -156,14 +169,21 @@
     return !!(item && String(item.category || "").indexOf("sr-") === 0);
   }
 
+  function itemBrand(item) {
+    var brand = item && item.brand ? String(item.brand) : "";
+    return brand === "stone-river" ? "swan-creek" : brand;
+  }
+
   function visibleProducts() {
     var brands = selectedBrands();
     var min = dollar(priceMin);
     var max = dollar(priceMax);
     var vehicle = selectedVehicle();
     return products.filter(function (item) {
-      if (activeCategory !== "all" && item.category !== activeCategory) return false;
-      if (brands.length && brands.indexOf(item.brand) === -1) return false;
+      if (activeCategory === "sr-all") {
+        if (!isStoneRiver(item)) return false;
+      } else if (activeCategory !== "all" && item.category !== activeCategory) return false;
+      if (brands.length && brands.indexOf(itemBrand(item)) === -1) return false;
       var price = (parseInt(item.priceCents, 10) || 0) / 100;
       if (min != null && price < min) return false;
       if (max != null && price > max) return false;

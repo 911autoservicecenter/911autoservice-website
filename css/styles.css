@@ -2330,6 +2330,10 @@ html.schedule-promo-dismissed .schedule-promo,
   margin: 0;
 }
 
+.shop-filters fieldset + fieldset {
+  margin-top: 0.85rem;
+}
+
 .shop-check {
   display: flex;
   align-items: center;

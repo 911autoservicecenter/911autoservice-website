@@ -44,7 +44,7 @@
 
     <link rel="icon" href="images/logo.png?v=2" type="image/png" />
     <link rel="apple-touch-icon" href="images/logo.png?v=2" />
-    <link rel="stylesheet" href="css/styles.css?v=13" />
+    <link rel="stylesheet" href="css/styles.css?v=14" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -189,8 +189,8 @@
             <button type="button" class="shop-brand-logo" data-brand-logo="dv8" aria-pressed="false">
               <img src="images/brands/dv8.png" width="500" height="184" alt="DV8 Offroad" />
             </button>
-            <button type="button" class="shop-brand-logo" data-brand-logo="stone-river" aria-pressed="false">
-              <img src="images/brands/stone-river.png" width="400" height="400" alt="Stone River Retail Co." />
+            <button type="button" class="shop-brand-logo" data-shop-category="sr-all" aria-pressed="false">
+              <img src="images/brands/stone-river.png" width="400" height="400" alt="Stone River Retail Company" />
             </button>
             <div class="shop-brand-logo">
               <img src="images/yukon-gear-axle.png" width="228" height="246" alt="Yukon Gear &amp; Axle" />
@@ -233,8 +233,14 @@
                 <button type="button" data-shop-category="racks-steps" aria-pressed="false">Racks and steps</button>
                 <button type="button" data-shop-category="recovery" aria-pressed="false">Recovery</button>
                 <button type="button" data-shop-category="accessories" aria-pressed="false">Accessories</button>
-                <button type="button" data-shop-category="sr-jars" aria-pressed="false">Stone River jars</button>
-                <button type="button" data-shop-category="sr-melts" aria-pressed="false">Stone River melts</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Stone River Retail Company</legend>
+              <div class="shop-cats" role="group" aria-label="Stone River Retail Company">
+                <button type="button" data-shop-category="sr-all" aria-pressed="false">All Swan Creek</button>
+                <button type="button" data-shop-category="sr-jars" aria-pressed="false">Swan Creek candles</button>
+                <button type="button" data-shop-category="sr-melts" aria-pressed="false">Swan Creek melts</button>
               </div>
             </fieldset>
             <fieldset>
@@ -242,7 +248,7 @@
               <label class="shop-check"><input type="checkbox" data-shop-brand="auxbeam" /> Auxbeam</label>
               <label class="shop-check"><input type="checkbox" data-shop-brand="dv8" /> DV8 Offroad</label>
               <label class="shop-check"><input type="checkbox" data-shop-brand="add" /> Addictive Desert Designs</label>
-              <label class="shop-check"><input type="checkbox" data-shop-brand="stone-river" /> Stone River</label>
+              <label class="shop-check"><input type="checkbox" data-shop-brand="swan-creek" /> Swan Creek</label>
               <label class="shop-check"><input type="checkbox" data-shop-brand="other" /> Other</label>
             </fieldset>
             <fieldset>
@@ -294,7 +300,7 @@
     </script>
     <script src="js/shop-cart.js?v=6"></script>
     <script src="js/shop-vehicles.js?v=2"></script>
-    <script src="js/shop-public.js?v=13"></script>
+    <script src="js/shop-public.js?v=14"></script>
       <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
